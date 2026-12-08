@@ -3,6 +3,7 @@
     "title":"Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
     "author":["Md. Sultanul Arifin", "Taejoong Chung"],
 	"booktitle_long":"Arxiv",
+	"month":"December",
 	"year":"2026",
 	"category":["Email", "PQC"],
 	"type":"inproceedings",
