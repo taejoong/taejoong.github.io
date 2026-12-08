@@ -1,5 +1,20 @@
 [
 	{
+		"title": "Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
+		"author": [
+			"Md. Sultanul Arifin",
+			"Taejoong Chung"
+		],
+		"booktitle_long": "Arxiv",
+		"year": "2026",
+		"category": [
+			"Email",
+			"PQC"
+		],
+		"type": "inproceedings",
+		"note": "https://arxiv.org/pdf/2612.10319"
+	},
+	{
 		"title": "Enc53: DNSSEC-Anchored Stateless Tickets for Post-Quantum Authoritative DNS",
 		"author": [
 			"Minh Hoang Tran",

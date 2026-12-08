@@ -1,5 +1,14 @@
 [
 {
+    "title":"Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
+    "author":["Md. Sultanul Arifin", "Taejoong Chung"],
+	"booktitle_long":"Arxiv",
+	"year":"2026",
+	"category":["Email", "PQC"],
+	"type":"inproceedings",
+	"note":"https://arxiv.org/pdf/2612.10319"
+},
+{
     "country":"USA",
     "title":"Comprehensive Revocation Checking at Scale: the Deployment of CRLite in Mozilla Firefox",
     "author":["Nehal Fooda", "James Larisch", "John M. Schanck", "Taejoong Chung", "Dave Levin", "Bruce M. Maggs", "Christo Wilson"],
