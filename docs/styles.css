@@ -535,6 +535,22 @@ strong.self-name {
     width: min(100% - 24px, 1290px);
   }
 
+  /* Here the top bar wraps to two or three lines (up to ~165px). Fixed, it
+     covered the top of the page, so let it scroll away with the page.
+     "relative" rather than "static" keeps its orange underline (::after)
+     attached to it. */
+  .topbar {
+    position: relative;
+  }
+
+  .page {
+    padding-top: 12px;
+  }
+
+  .content-section {
+    scroll-margin-top: 16px;
+  }
+
   .topbar-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -1015,12 +1031,6 @@ body.pf-page {
 }
 
 @media (max-width: 760px) {
-  /* The fixed top bar wraps to two or three lines on phones and covers the
-     page title; let it scroll away instead. */
-  .pf-page .topbar {
-    position: static;
-  }
-
   .pf-main {
     padding-top: 28px;
   }
