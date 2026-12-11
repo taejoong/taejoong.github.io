@@ -506,7 +506,6 @@
 		"booktitle_short": "NDSS",
 		"month": "February",
 		"booktitle_type": "conference",
-		"dataset": "https://irredicator.netsecurelab.org",
 		"type": "inproceedings",
 		"category": [
 			"Routing"
@@ -588,7 +587,7 @@
 			"Routing"
 		],
 		"award": "NANOG90 Presented",
-		"talk": "https://www.youtube.com/watch?v=6i9pYDv0tNQA"
+		"talk": "https://www.youtube.com/watch?v=6i9pYDv0tNQ"
 	},
 	{
 		"country": "USA",
