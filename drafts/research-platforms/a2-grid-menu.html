@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft A2 · Research Platforms | Taejoong "Tijay" Chung</title>
+  <meta name="description"
+    content="Research platforms from Taejoong Chung's lab: RoVista, ASINT, DFixer (DNSSEC Debugger), and RPKI Warehouse.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../docs/styles.css">
+  <link rel="stylesheet" href="drafts.css">
+</head>
+
+<body class="pf-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-ext" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </g>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9" />
+      <path d="M10.3 8.6v6.8l5.4-3.4z" fill="currentColor" />
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <a href="../../docs/index.html">Taejoong "Tijay" Chung</a>
+      </div>
+      <nav class="topnav" aria-label="Primary">
+        <a href="../../docs/index.html">Home</a>
+        <a href="../../docs/index.html#publications">Publications</a>
+        <a href="a2-grid-menu.html" class="is-current" aria-current="page">Research Platforms</a>
+        <a href="../../docs/index.html#students">Students</a>
+        <a href="../../docs/index.html#grants">Grants</a>
+        <a href="../../docs/index.html#teaching">Teaching</a>
+        <a href="../../docs/index.html#service">Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pf-main wrap">
+    <header class="pf-header">
+      <h1 class="section-title pf-title">Research Platforms</h1>
+      <p class="pf-intro">
+        Live tools from our research on routing security, Internet infrastructure, and DNS, built for network
+        operators, researchers, and students.
+      </p>
+    </header>
+
+    <div class="pf-layout">
+      <nav class="pf-menu" aria-label="Platforms on this page">
+        <p class="pf-menu__label">On this page</p>
+        <ul>
+          <li><a href="#rovista"><strong>RoVista</strong><small>Routing security</small></a></li>
+          <li><a href="#asint"><strong>ASINT</strong><small>Infrastructure mapping</small></a></li>
+          <li><a href="#dfixer"><strong>DFixer</strong><small>DNS diagnostics</small></a></li>
+          <li><a href="#rpki-warehouse"><strong>RPKI Warehouse</strong><small>RPKI history</small></a></li>
+        </ul>
+      </nav>
+
+      <div class="pf-grid">
+
+        <article class="pf-card" id="rovista">
+          <div class="pf-card__media">
+            <a class="pf-shot" href="https://rovista.netsecurelab.org/" target="_blank" rel="noopener" tabindex="-1"
+              aria-hidden="true">
+              <span class="pf-shot__bar"><span class="pf-shot__dots"><i></i><i></i><i></i></span><span
+                  class="pf-shot__url">rovista.netsecurelab.org</span></span>
+              <span class="pf-shot__img"><img src="img/rovista-1200.webp"
+                  srcset="img/rovista-600.webp 600w, img/rovista-1200.webp 1200w"
+                  sizes="(max-width: 960px) 92vw, 560px" width="1200" height="750" loading="lazy"
+                  alt="RoVista chart of the share of networks protected by ROV over time"></span>
+            </a>
+          </div>
+          <div class="pf-card__body">
+            <p class="pf-area">Routing Security</p>
+            <h2 class="pf-name"><a href="https://rovista.netsecurelab.org/" target="_blank" rel="noopener">RoVista</a>
+            </h2>
+            <p class="pf-desc">
+              Measures how well each network (AS) blocks RPKI-invalid routes, using in-the-wild tests, and tracks Route
+              Origin Validation (ROV) deployment across the Internet.
+            </p>
+            <p class="pf-note"><span>Used by <a href="https://pulse.internetsociety.org/technologies" target="_blank" rel="noopener">Internet Society Pulse</a>; cited by the <a href="https://docs.fcc.gov/public/attachments/DOC-402609A1.pdf" target="_blank" rel="noopener">FCC</a> and <a href="https://www.ntia.gov/fcc-filing/2024/ntia-comments-reporting-border-gateway-protocol-risk-mitigation-project" target="_blank" rel="noopener">NTIA</a> (2024).</span></p>
+            <p class="pf-lead">Lead: <span>Weitong Li</span></p>
+            <div class="pf-foot">
+              <a class="pf-open" href="https://rovista.netsecurelab.org/" target="_blank" rel="noopener">Open RoVista
+                <svg class="pf-ico" aria-hidden="true"><use href="#i-ext" /></svg></a>
+              <span class="pf-refs">
+                <a class="pf-ref" href="https://taejoong.github.io/files/publications/li-2023-rov.pdf" target="_blank"
+                  rel="noopener" data-pub="li-2023-rov"
+                  data-title="RoVista: Measuring and Understanding the Route Origin Validation (ROV) in RPKI"
+                  data-topic="Routing"><svg class="pf-ico" aria-hidden="true"><use href="#i-doc" /></svg>IMC '23 paper</a>
+                <a class="pf-ref" href="https://www.youtube.com/watch?v=6i9pYDv0tNQ" target="_blank" rel="noopener"
+                  data-pub="li-2023-rov"
+                  data-title="RoVista: Measuring and Understanding the Route Origin Validation (ROV) in RPKI"
+                  data-topic="Routing"><svg class="pf-ico" aria-hidden="true"><use href="#i-play" /></svg>NANOG 90 talk</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card" id="asint">
+          <div class="pf-card__media">
+            <a class="pf-shot" href="https://asint.netsecurelab.org/" target="_blank" rel="noopener" tabindex="-1"
+              aria-hidden="true">
+              <span class="pf-shot__bar"><span class="pf-shot__dots"><i></i><i></i><i></i></span><span
+                  class="pf-shot__url">asint.netsecurelab.org</span></span>
+              <span class="pf-shot__img"><img src="img/asint-1200.webp"
+                  srcset="img/asint-600.webp 600w, img/asint-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 560px"
+                  width="1200" height="750" loading="lazy" alt="ASINT result page listing the 135 ASNs of one organization"></span>
+            </a>
+          </div>
+          <div class="pf-card__body">
+            <p class="pf-area">Infrastructure Mapping</p>
+            <h2 class="pf-name"><a href="https://asint.netsecurelab.org/" target="_blank" rel="noopener">ASINT</a></h2>
+            <p class="pf-desc">
+              Finds every ASN that belongs to the same organization: high-precision AS-to-Organization (AS2Org) mapping
+              learned from Internet metadata.
+            </p>
+            <p class="pf-note">Search by ASN or company name; copy or download results as CSV.</p>
+            <p class="pf-lead">Lead: <span>Yongzhe Xu</span></p>
+            <div class="pf-foot">
+              <a class="pf-open" href="https://asint.netsecurelab.org/" target="_blank" rel="noopener">Open ASINT
+                <svg class="pf-ico" aria-hidden="true"><use href="#i-ext" /></svg></a>
+              <span class="pf-refs">
+                <a class="pf-ref" href="https://arxiv.org/pdf/2508.02571" target="_blank" rel="noopener"
+                  data-pub="asint-learning-as-to-organization-mapping-from-internet-metadata-2025"
+                  data-title="ASINT: Learning AS-to-Organization Mapping from Internet Metadata"
+                  data-topic="Routing"><svg class="pf-ico" aria-hidden="true"><use href="#i-doc" /></svg>arXiv paper</a>
+                <a class="pf-ref" href="https://www.youtube.com/watch?v=7FiPbVeD6vc&amp;t=967s" target="_blank"
+                  rel="noopener" data-pub="asint-learning-as-to-organization-mapping-from-internet-metadata-2025"
+                  data-title="ASINT: Learning AS-to-Organization Mapping from Internet Metadata"
+                  data-topic="Routing"><svg class="pf-ico" aria-hidden="true"><use href="#i-play" /></svg>NANOG 95 talk</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card" id="dfixer">
+          <div class="pf-card__media">
+            <a class="pf-shot" href="https://dnssec-debugger.netsecurelab.org/" target="_blank" rel="noopener"
+              tabindex="-1" aria-hidden="true">
+              <span class="pf-shot__bar"><span class="pf-shot__dots"><i></i><i></i><i></i></span><span
+                  class="pf-shot__url">dnssec-debugger.netsecurelab.org</span></span>
+              <span class="pf-shot__img"><img src="img/dfixer-1200.webp"
+                  srcset="img/dfixer-600.webp 600w, img/dfixer-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 560px"
+                  width="1200" height="750" loading="lazy"
+                  alt="DFixer home page with a domain check box and an example chain of trust"></span>
+            </a>
+          </div>
+          <div class="pf-card__body">
+            <p class="pf-area">DNS Diagnostics</p>
+            <h2 class="pf-name"><a href="https://dnssec-debugger.netsecurelab.org/" target="_blank"
+                rel="noopener">DFixer</a><span class="pf-alias">DNSSEC Debugger</span></h2>
+            <p class="pf-desc">
+              Explains why DNSSEC validation fails for a domain and how to fix it, turning DNSViz diagnostics into a fix
+              plan for your registrar and DNS server.
+            </p>
+            <p class="pf-note">A check usually takes under a minute; every result gets a link you can share.</p>
+            <p class="pf-lead">Lead: <span>Mohammad Ishtiaq Ashiq Khan</span></p>
+            <div class="pf-foot">
+              <a class="pf-open" href="https://dnssec-debugger.netsecurelab.org/" target="_blank" rel="noopener">Check a
+                domain <svg class="pf-ico" aria-hidden="true"><use href="#i-ext" /></svg></a>
+              <span class="pf-refs">
+                <a class="pf-ref" href="https://taejoong.github.io/files/publications/ashiq-2025-dnssec.pdf"
+                  target="_blank" rel="noopener" data-pub="ashiq-2025-dnssec"
+                  data-title="Decoding DNSSEC Errors at Scale: An Automated DNSSEC Error Resolution Framework using Insights from DNSViz Logs"
+                  data-topic="DNS"><svg class="pf-ico" aria-hidden="true"><use href="#i-doc" /></svg>IMC '25 paper</a>
+                <a class="pf-ref" href="https://youtu.be/FNQqDNqbyDY" target="_blank" rel="noopener"
+                  data-pub="ashiq-2025-dnssec"
+                  data-title="Decoding DNSSEC Errors at Scale: An Automated DNSSEC Error Resolution Framework using Insights from DNSViz Logs"
+                  data-topic="DNS"><svg class="pf-ico" aria-hidden="true"><use href="#i-play" /></svg>Talk</a>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card" id="rpki-warehouse">
+          <div class="pf-card__media">
+            <a class="pf-shot" href="https://rpki.netsecurelab.org/" target="_blank" rel="noopener" tabindex="-1"
+              aria-hidden="true">
+              <span class="pf-shot__bar"><span class="pf-shot__dots"><i></i><i></i><i></i></span><span
+                  class="pf-shot__url">rpki.netsecurelab.org</span></span>
+              <span class="pf-shot__img"><img src="img/rpki-warehouse-1200.webp"
+                  srcset="img/rpki-warehouse-600.webp 600w, img/rpki-warehouse-1200.webp 1200w"
+                  sizes="(max-width: 960px) 92vw, 560px" width="1200" height="750" loading="lazy"
+                  alt="RPKI Warehouse chart of ROA deployment by RIR since 2020"></span>
+            </a>
+          </div>
+          <div class="pf-card__body">
+            <p class="pf-area">RPKI History</p>
+            <h2 class="pf-name"><a href="https://rpki.netsecurelab.org/" target="_blank" rel="noopener">RPKI
+                Warehouse</a></h2>
+            <p class="pf-desc">
+              A longitudinal archive of RPKI objects from all five RIRs, 2012 to today: look up ROAs, follow object
+              lifecycles, and compare deployment across countries.
+            </p>
+            <p class="pf-note">New rpki-client snapshots every 20 minutes.</p>
+            <div class="pf-foot">
+              <a class="pf-open" href="https://rpki.netsecurelab.org/" target="_blank" rel="noopener">Open RPKI Warehouse
+                <svg class="pf-ico" aria-hidden="true"><use href="#i-ext" /></svg></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Highlight the menu entry (or entries, for a row of the grid) whose card is
+    // closest to a line 40% down the screen.
+    (function () {
+      var items = [];
+      document.querySelectorAll('.pf-menu a[href^="#"]').forEach(function (link) {
+        var card = document.getElementById(link.getAttribute('href').slice(1));
+        if (card) items.push({ link: link, card: card });
+      });
+      if (!items.length) return;
+
+      function update() {
+        var line = window.innerHeight * 0.4;
+        var distances = items.map(function (item) {
+          var r = item.card.getBoundingClientRect();
+          return Math.abs(r.top + r.height / 2 - line);
+        });
+        var best = Math.min.apply(null, distances);
+        items.forEach(function (item, i) {
+          item.link.classList.toggle('is-active', distances[i] - best < 2);
+        });
+      }
+      // Browsers send at most one scroll event per frame, so no extra throttling.
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</body>
+
+</html>

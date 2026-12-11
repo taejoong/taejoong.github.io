@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft C · Research Platforms | Taejoong "Tijay" Chung</title>
+  <meta name="description"
+    content="Research platforms from Taejoong Chung's lab: RoVista, ASINT, DFixer (DNSSEC Debugger), and RPKI Warehouse.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../docs/styles.css">
+  <link rel="stylesheet" href="drafts.css">
+</head>
+
+<body class="pf-page">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <a href="../../docs/index.html">Taejoong "Tijay" Chung</a>
+      </div>
+      <nav class="topnav" aria-label="Primary">
+        <a href="../../docs/index.html">Home</a>
+        <a href="../../docs/index.html#publications">Publications</a>
+        <a href="c-list.html" class="is-current" aria-current="page">Research Platforms</a>
+        <a href="../../docs/index.html#students">Students</a>
+        <a href="../../docs/index.html#grants">Grants</a>
+        <a href="../../docs/index.html#teaching">Teaching</a>
+        <a href="../../docs/index.html#service">Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap page">
+    <aside class="sidebar pf-aside">
+      <h1 class="section-title">Research Platforms</h1>
+      <p class="pf-intro">
+        Live tools from our research on routing security, Internet infrastructure, and DNS, built for network
+        operators, researchers, and students.
+      </p>
+      <ul class="pf-toc" aria-label="Platforms on this page">
+        <li><a href="#rovista">RoVista <small>Routing security</small></a></li>
+        <li><a href="#asint">ASINT <small>Infrastructure mapping</small></a></li>
+        <li><a href="#dfixer">DFixer <small>DNS diagnostics</small></a></li>
+        <li><a href="#rpki-warehouse">RPKI Warehouse <small>RPKI history</small></a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <ol class="pf-list">
+
+        <li class="pf-item" id="rovista">
+          <a class="pf-thumb" href="https://rovista.netsecurelab.org/" target="_blank" rel="noopener" tabindex="-1"
+            aria-hidden="true"><img src="img/rovista-600.webp" width="600" height="375" loading="lazy"
+              alt="RoVista chart of the share of networks protected by ROV over time"></a>
+          <div>
+            <h2 class="pf-item__title"><a href="https://rovista.netsecurelab.org/" target="_blank"
+                rel="noopener">RoVista</a></h2>
+            <p class="pf-meta"><span class="pf-item__area">{ Routing Security }</span><span>Lead: <strong>Weitong Li</strong></span></p>
+            <p class="pf-desc">
+              Measures how well each network (AS) blocks RPKI-invalid routes, using in-the-wild tests, and tracks
+              Route Origin Validation (ROV) deployment across the Internet.
+            </p>
+            <p class="pf-note"><span>Used by <a href="https://pulse.internetsociety.org/technologies" target="_blank" rel="noopener">Internet Society Pulse</a>; cited by the <a href="https://docs.fcc.gov/public/attachments/DOC-402609A1.pdf" target="_blank" rel="noopener">FCC</a> and <a href="https://www.ntia.gov/fcc-filing/2024/ntia-comments-reporting-border-gateway-protocol-risk-mitigation-project" target="_blank" rel="noopener">NTIA</a> (2024).</span></p>
+            
+            <div class="pub-links">
+              <a class="pub-tag pub-tag--orange" href="https://rovista.netsecurelab.org/" target="_blank"
+                rel="noopener">Open RoVista</a>
+              <a class="pub-tag" href="https://taejoong.github.io/files/publications/li-2023-rov.pdf" target="_blank"
+                rel="noopener" data-pub="li-2023-rov"
+                data-title="RoVista: Measuring and Understanding the Route Origin Validation (ROV) in RPKI"
+                data-topic="Routing">PDF · IMC '23</a>
+              <a class="pub-tag pub-tag--talk" href="https://www.youtube.com/watch?v=6i9pYDv0tNQ" target="_blank"
+                rel="noopener" data-pub="li-2023-rov"
+                data-title="RoVista: Measuring and Understanding the Route Origin Validation (ROV) in RPKI"
+                data-topic="Routing">Talk · NANOG 90</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pf-item" id="asint">
+          <a class="pf-thumb" href="https://asint.netsecurelab.org/" target="_blank" rel="noopener" tabindex="-1"
+            aria-hidden="true"><img src="img/asint-600.webp" width="600" height="375" loading="lazy"
+              alt="ASINT result page listing the 135 ASNs of one organization"></a>
+          <div>
+            <h2 class="pf-item__title"><a href="https://asint.netsecurelab.org/" target="_blank"
+                rel="noopener">ASINT</a></h2>
+            <p class="pf-meta"><span class="pf-item__area">{ Infrastructure Mapping }</span><span>Lead: <strong>Yongzhe Xu</strong></span></p>
+            <p class="pf-desc">
+              Finds every ASN that belongs to the same organization: high-precision AS-to-Organization (AS2Org)
+              mapping learned from Internet metadata.
+            </p>
+            <p class="pf-note">Search by ASN or company name; copy or download results as CSV.</p>
+            
+            <div class="pub-links">
+              <a class="pub-tag pub-tag--orange" href="https://asint.netsecurelab.org/" target="_blank"
+                rel="noopener">Open ASINT</a>
+              <a class="pub-tag" href="https://arxiv.org/pdf/2508.02571" target="_blank" rel="noopener"
+                data-pub="asint-learning-as-to-organization-mapping-from-internet-metadata-2025"
+                data-title="ASINT: Learning AS-to-Organization Mapping from Internet Metadata"
+                data-topic="Routing">PDF · arXiv</a>
+              <a class="pub-tag pub-tag--talk" href="https://www.youtube.com/watch?v=7FiPbVeD6vc&amp;t=967s"
+                target="_blank" rel="noopener"
+                data-pub="asint-learning-as-to-organization-mapping-from-internet-metadata-2025"
+                data-title="ASINT: Learning AS-to-Organization Mapping from Internet Metadata"
+                data-topic="Routing">Talk · NANOG 95</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pf-item" id="dfixer">
+          <a class="pf-thumb" href="https://dnssec-debugger.netsecurelab.org/" target="_blank" rel="noopener"
+            tabindex="-1" aria-hidden="true"><img src="img/dfixer-600.webp" width="600" height="375" loading="lazy"
+              alt="DFixer home page with a domain check box and an example chain of trust"></a>
+          <div>
+            <h2 class="pf-item__title"><a href="https://dnssec-debugger.netsecurelab.org/" target="_blank"
+                rel="noopener">DFixer</a><span class="pf-alias">(DNSSEC Debugger)</span></h2>
+            <p class="pf-meta"><span class="pf-item__area">{ DNS Diagnostics }</span><span>Lead: <strong>Mohammad Ishtiaq Ashiq Khan</strong></span></p>
+            <p class="pf-desc">
+              Explains why DNSSEC validation fails for a domain and how to fix it, turning DNSViz diagnostics into a
+              fix plan for your registrar and DNS server.
+            </p>
+            <p class="pf-note">A check usually takes under a minute; every result gets a link you can share.</p>
+            
+            <div class="pub-links">
+              <a class="pub-tag pub-tag--orange" href="https://dnssec-debugger.netsecurelab.org/" target="_blank"
+                rel="noopener">Check a domain</a>
+              <a class="pub-tag" href="https://taejoong.github.io/files/publications/ashiq-2025-dnssec.pdf"
+                target="_blank" rel="noopener" data-pub="ashiq-2025-dnssec"
+                data-title="Decoding DNSSEC Errors at Scale: An Automated DNSSEC Error Resolution Framework using Insights from DNSViz Logs"
+                data-topic="DNS">PDF · IMC '25</a>
+              <a class="pub-tag pub-tag--talk" href="https://youtu.be/FNQqDNqbyDY" target="_blank" rel="noopener"
+                data-pub="ashiq-2025-dnssec"
+                data-title="Decoding DNSSEC Errors at Scale: An Automated DNSSEC Error Resolution Framework using Insights from DNSViz Logs"
+                data-topic="DNS">Talk</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pf-item" id="rpki-warehouse">
+          <a class="pf-thumb" href="https://rpki.netsecurelab.org/" target="_blank" rel="noopener" tabindex="-1"
+            aria-hidden="true"><img src="img/rpki-warehouse-600.webp" width="600" height="375" loading="lazy"
+              alt="RPKI Warehouse chart of ROA deployment by RIR since 2020"></a>
+          <div>
+            <h2 class="pf-item__title"><a href="https://rpki.netsecurelab.org/" target="_blank" rel="noopener">RPKI
+                Warehouse</a></h2>
+            <p class="pf-meta"><span class="pf-item__area">{ RPKI History }</span></p>
+            <p class="pf-desc">
+              A longitudinal archive of RPKI objects from all five RIRs, 2012 to today: look up ROAs, follow object
+              lifecycles, and compare deployment across countries.
+            </p>
+            <p class="pf-note">New rpki-client snapshots every 20 minutes.</p>
+            <div class="pub-links">
+              <a class="pub-tag pub-tag--orange" href="https://rpki.netsecurelab.org/" target="_blank"
+                rel="noopener">Open RPKI Warehouse</a>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </main>
+  </div>
+</body>
+
+</html>

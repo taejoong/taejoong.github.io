@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Platforms 재디자인 초안 (2026-12-11)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../docs/styles.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: #fbfaf7 linear-gradient(180deg, #f3ede6 0, #fbfaf7 420px) no-repeat;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    }
+
+    .cmp {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    .cmp h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      font-weight: normal;
+      color: var(--vt-maroon);
+    }
+
+    .cmp .sub {
+      margin: 0 0 32px;
+      color: var(--vt-stone);
+      font-size: 1rem;
+    }
+
+    .cmp h2 {
+      margin: 40px 0 14px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .issues {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .issues ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .issues li {
+      margin-bottom: 8px;
+    }
+
+    .shot {
+      display: block;
+      overflow: hidden;
+      border: 1px solid #ddd4ca;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 16px 34px -24px rgba(80, 30, 30, 0.45);
+    }
+
+    .shot img {
+      width: 100%;
+      height: auto;
+    }
+
+    .cap {
+      margin: 8px 2px 0;
+      font-size: 0.9rem;
+      color: var(--vt-stone);
+    }
+
+    .drafts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .draft {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      border: 1px solid #e6dfd7;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .draft.is-pick {
+      border-color: var(--vt-maroon);
+      box-shadow: 0 0 0 2px rgba(134, 31, 65, 0.15);
+    }
+
+    .draft h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 6px;
+      font-size: 1.2rem;
+      color: #222;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--vt-maroon);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .draft p {
+      margin: 0 0 10px;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      color: #444;
+    }
+
+    .draft ul {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .draft li {
+      margin-bottom: 4px;
+    }
+
+    .draft .go {
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: var(--vt-maroon);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .draft .go:hover {
+      background: #6e1937;
+      text-decoration: none;
+    }
+
+    .common {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .foot {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid #e6dfd7;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    code {
+      font-size: 0.9em;
+      background: #f1ece6;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .pick {
+      padding: 4px 24px 26px;
+      border: 1px solid var(--vt-maroon);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(134, 31, 65, 0.1);
+    }
+
+    .pick h2 {
+      margin-top: 22px;
+    }
+
+    .pick-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .go-big {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      background: var(--vt-maroon);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .go-big:hover {
+      background: #6e1937;
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+
+      .pick-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+
+      .issues,
+      .drafts {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cmp">
+    <h1>Research Platforms 재디자인 초안</h1>
+    <p class="sub">2026-12-11 · 현재 페이지와 초안 비교 · 초안은 <code>docs/</code> 밖에 있어 사이트에는 올라가지 않습니다</p>
+
+    <section class="pick">
+      <h2>채택: A2 (A 카드 + 작은 메뉴) · 2026-12-11 실제 페이지에 반영</h2>
+      <div class="pick-grid">
+        <a class="shot" href="a2-grid-menu.html"><img src="previews/a2.webp" width="1000" height="764"
+            alt="초안 A2: 2x2 카드와 왼쪽 작은 메뉴"></a>
+        <a class="shot" href="a2-grid-menu.html"><img src="previews/a2-mobile.webp" width="390" height="844"
+            alt="초안 A2 휴대폰 화면: 카드 위의 칩 메뉴"></a>
+      </div>
+      <ul class="common">
+        <li>1180px 이상: 카드 왼쪽에 폭 164px짜리 "On this page" 메뉴가 있습니다. 스크롤해도 따라오고, 보고 있는 카드 줄이 자주색으로 표시됩니다.</li>
+        <li>1180px 미만: 메뉴가 카드 위의 작은 칩 한 줄로 바뀝니다.</li>
+        <li>휴대폰(760px 이하): 칩 줄이 화면 위에 붙어 따라오고, 지금 보는 카드의 칩이 표시됩니다.</li>
+        <li>메뉴를 누르면 해당 카드로 이동하고, 그 카드 테두리가 자주색으로 바뀝니다.</li>
+        <li>1440px 화면에서 카드 폭은 A의 약 630px에서 약 530px로 줄어듭니다.</li>
+      </ul>
+      <a class="go-big" href="a2-grid-menu.html">A2 열기</a>
+    </section>
+
+    <h2>지금 페이지가 어색한 이유</h2>
+    <div class="issues">
+      <ol>
+        <li>본문 전에 머리말이 다섯 겹(작은 제목, 두 줄 큰 제목, 소개문, "Live Platforms", 소개 한 줄 더)이라 첫 화면의 절반을 차지합니다.</li>
+        <li>홈페이지는 얇은 자주색 제목과 작은 태그를 쓰는데, 이 페이지만 굵은 제목과 큰 버튼을 쓰는 랜딩 페이지 스타일입니다.</li>
+        <li>1290px 폭에서 글은 왼쪽, 버튼은 오른쪽 끝에 있어 가운데가 비고, 버튼 묶음 폭이 달라 오른쪽 열이 들쭉날쭉합니다.</li>
+        <li>진한 버튼 7개가 플랫폼 이름보다 눈에 띕니다. 논문 버튼의 "+" 아이콘은 "추가"로 읽힙니다.</li>
+        <li>네 플랫폼 모두 실제로 운영 중인 대시보드인데 화면이 하나도 없습니다.</li>
+        <li>휴대폰에서는 고정 상단바가 두 줄로 늘어나 제목 윗부분을 가립니다.</li>
+      </ol>
+      <div>
+        <a class="shot" href="../../docs/research-platforms.html"><img src="previews/current.webp" width="1000"
+            height="764" alt="현재 Research Platforms 페이지"></a>
+        <p class="cap">현재 페이지 (클릭하면 실제 파일이 열립니다)</p>
+      </div>
+    </div>
+
+    <h2>처음 초안 3개</h2>
+    <div class="drafts">
+      <article class="draft">
+        <a class="shot" href="a-grid.html"><img src="previews/a.webp" width="1000" height="764"
+            alt="초안 A: 2x2 쇼케이스 카드"></a>
+        <h3>A. 쇼케이스 카드 <span class="badge">A2의 바탕</span></h3>
+        <p>실제 화면을 창 모양 틀에 넣은 2×2 카드입니다. 카드마다 "열기" 버튼 하나와 논문·발표 링크만 둡니다.</p>
+        <ul>
+          <li>플랫폼 4개가 2×2에 빈칸 없이 맞고, 첫 화면에 두 개가 바로 보입니다.</li>
+          <li>진한 버튼이 7개에서 4개로 줄어 이름과 화면이 먼저 보입니다.</li>
+          <li>단점: 5개가 되면 한 칸이 남습니다. 마지막 카드를 가로로 넓히면 됩니다.</li>
+        </ul>
+        <a class="go" href="a-grid.html">A 열기</a>
+      </article>
+
+      <article class="draft">
+        <a class="shot" href="b-rows.html"><img src="previews/b.webp" width="1000" height="764"
+            alt="초안 B: 가로형 피처 행"></a>
+        <h3>B. 가로형 행</h3>
+        <p>왼쪽에 큰 화면, 오른쪽에 설명과 핵심 세 줄을 두는 소개 페이지형 구성입니다.</p>
+        <ul>
+          <li>정보가 가장 많습니다(플랫폼별 핵심 기능 3개).</li>
+          <li>플랫폼 수가 늘어도 구조가 그대로입니다.</li>
+          <li>단점: 데스크톱에서 약 2,400px로 길고 제품 홍보 페이지 느낌이 납니다.</li>
+        </ul>
+        <a class="go" href="b-rows.html">B 열기</a>
+      </article>
+
+      <article class="draft">
+        <a class="shot" href="c-list.html"><img src="previews/c.webp" width="1000" height="764"
+            alt="초안 C: 홈페이지형 2단 목록"></a>
+        <h3>C. 홈페이지형 2단</h3>
+        <p>홈페이지와 같은 왼쪽 열·오른쪽 본문 구조입니다. 논문 목록처럼 작은 썸네일과 홈페이지 태그(PDF, Talk)를 씁니다.</p>
+        <ul>
+          <li>홈페이지와 가장 잘 이어지고 페이지가 가장 짧습니다.</li>
+          <li>왼쪽 목차로 바로 이동할 수 있습니다.</li>
+          <li>단점: 썸네일이 작아 화면 내용은 잘 안 보입니다.</li>
+        </ul>
+        <a class="go" href="c-list.html">C 열기</a>
+      </article>
+    </div>
+
+    <h2>세 초안 공통 변경</h2>
+    <ul class="common">
+      <li>머리말을 제목 한 줄과 소개 한 문장으로 줄이고, 홈페이지 섹션 제목 스타일(자주색 + 주황 밑줄)을 씁니다.</li>
+      <li>각 플랫폼의 실제 화면 캡처를 넣습니다(2026-12-11 촬영, WebP 장당 13–53KB). ASINT 첫 화면에는 접속자 네트워크가 찍혀서 조회 결과 화면을 썼습니다.</li>
+      <li>설명은 각 플랫폼 사이트의 문구를 근거로 다시 썼습니다. RoVista에는 Internet Society Pulse, FCC, NTIA 근거 링크를 붙였습니다.</li>
+      <li><code>publications.json</code>에 있는 논문 PDF와 발표 영상 링크를 붙였습니다. 논문 링크에는 홈페이지와 같은 클릭 추적 속성(<code>data-pub</code>)을 넣었습니다.</li>
+      <li>DFixer 링크를 http에서 https로 바꿨습니다(지금 링크는 https로 리다이렉트됩니다).</li>
+      <li>휴대폰 폭에서는 상단바 고정을 풀어 제목을 가리지 않게 했고, 페이지가 짧을 때 아래에 생기던 배경 띠를 없앴습니다.</li>
+    </ul>
+
+    <p class="foot">
+      파일: <code>drafts/research-platforms/</code> (초안 HTML, <code>drafts.css</code>, 캡처 <code>img/</code>, 기록 <code>README.md</code>).
+      하나를 고르시면 <code>docs/research-platforms.html</code>과 <code>docs/styles.css</code>에 옮기고 캡처는
+      <code>docs/assets/platforms/</code>로 복사합니다.
+    </p>
+  </div>
+</body>
+
+</html>

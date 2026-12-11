@@ -1,3 +1,24 @@
+# taejoong.github.io: map
+
+Last updated: 2026-12-11. For current status, see [STATUS.md](STATUS.md).
+
+| Path | What it is |
+|---|---|
+| `docs/` | The live site. GitHub Pages serves this folder. |
+| `docs/index.html`, `docs/app.js` | The homepage. It is hand-written, and `app.js` renders it from `docs/data/*.json`. |
+| `docs/data/` | The site's content as JSON: publications, students, fundings, updates (news), service, courses, and profile. |
+| `docs/research-platforms.html` | The Research Platforms page, written as static HTML. Its styles are the last block of `styles.css`. |
+| `docs/assets/platforms/` | The screenshots on that page (WebP, 1200 and 600 px wide; captured 2026-12-11). |
+| `docs/styles.css`, `docs/track.js` | The site styles and the click tracking. |
+| `docs/files/` | The CV and the publication PDFs. |
+| `drafts/research-platforms/` | The 2026-12 redesign drafts for that page. A2 was adopted. They are not published; see its README. |
+| `content/`, `layouts/`, `themes/`, `static/`, `config.toml` | The old Hugo (Academic) setup. `publishDir = "docs"`, so a Hugo build writes into `docs/`. One build overwrote `index.html` (commit 5c4a353). |
+| `prev-docs/` | An older built copy of the site. This is a guess from its contents. |
+
+---
+
+The original Academic Kickstart README follows.
+
 # [Academic Kickstart](https://sourcethemes.com/academic/)
 
 **Academic** makes it easy to create a beautiful website for free using Markdown, Jupyter, or RStudio. Customize anything on your site with widgets, themes, and language packs. [Check out the latest demo](https://academic-demo.netlify.com/) of what you'll get in less than 10 minutes, or [view the showcase](https://sourcethemes.com/academic/#expo).
