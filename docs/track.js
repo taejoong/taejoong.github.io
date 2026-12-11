@@ -8,7 +8,9 @@
         shows it on the dashboard under "Paper downloads (PDF)" and
         "Top clicks":
           /p.gif?e=click&c=<category>&a=<action>&l=<label>&p=<path>
-          plus n=<paper title> and g=<topics> for publication clicks
+          plus n=<paper title> and g=<topics> for publication clicks,
+          and v=<browser id> (localStorage "nsl_vid", set by the inline
+          pixel script on each page)
    --------------------------------------------------------------- */
 
 const TRACK_PIXEL = "https://iplog.netsecurelab.org/p.gif";
@@ -34,6 +36,11 @@ function trackEvent(category, action, label, extra = {}) {
       t: String(Date.now())
     });
     if (label) params.set("l", label);
+    let vid = window.NSL_VID || "";
+    if (!vid) {
+      try { vid = localStorage.getItem("nsl_vid") || ""; } catch (error) { /* ignore */ }
+    }
+    if (vid) params.set("v", vid);
     if (extra.title) params.set("n", extra.title.slice(0, 200));
     if (extra.topic) params.set("g", extra.topic.slice(0, 120));
 

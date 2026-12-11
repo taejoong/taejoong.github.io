@@ -254,9 +254,20 @@
   ></script>
   <script>
     (function(){
+      // Browser ID kept in this site's own localStorage, so iplog can tell
+      // one browser apart from another even when its IP changes.
+      var v = "";
+      try {
+        v = localStorage.getItem("nsl_vid") || "";
+        if (!/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+          v = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, "").slice(0, 16);
+          localStorage.setItem("nsl_vid", v);
+        }
+      } catch (e) { v = ""; }
+      window.NSL_VID = v;
       var i = new Image();
       i.referrerPolicy = "no-referrer-when-downgrade";
-      i.src = "https://iplog.netsecurelab.org/p.gif?p=" + encodeURIComponent(location.pathname) + "&r=" + encodeURIComponent(document.referrer || "") + "&t=" + Date.now();
+      i.src = "https://iplog.netsecurelab.org/p.gif?p=" + encodeURIComponent(location.pathname) + "&r=" + encodeURIComponent(document.referrer || "") + (v ? "&v=" + v : "") + "&t=" + Date.now();
     })();
   </script>
   <noscript><img src="https://iplog.netsecurelab.org/p.gif?p=/research-platforms" width="1" height="1" alt=""></noscript>
